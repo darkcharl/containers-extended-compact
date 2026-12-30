@@ -31,7 +31,7 @@ function bareUUID(guidstr)
 end
 
 -- Set to false to suppress all diagnostic logging without removing the code.
-CE_DIAGNOSTICS = true
+CE_DIAGNOSTICS = false
 
 Ext.Require("Stacking.lua")
 Ext.Require("Diagnostics.lua")
