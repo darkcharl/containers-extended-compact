@@ -36,6 +36,34 @@ DB_CE_CanonicalMax((ITEM)_StuckContainer, _StuckTpl, _StuckMax)
 THEN
 NOT DB_CE_CanonicalMax((ITEM)_StuckContainer, _StuckTpl, _StuckMax);
 
+IF
+LevelGameplayStarted(_, _)
+AND
+DB_CE_CanonicalOwn((ITEM)_StuckContainer, _StuckTpl, _StuckOwn)
+THEN
+NOT DB_CE_CanonicalOwn((ITEM)_StuckContainer, _StuckTpl, _StuckOwn);
+
+IF
+LevelGameplayStarted(_, _)
+AND
+DB_CE_PassesLeft((ITEM)_StuckContainer, _StuckLeft)
+THEN
+NOT DB_CE_PassesLeft((ITEM)_StuckContainer, _StuckLeft);
+
+IF
+LevelGameplayStarted(_, _)
+AND
+DB_CE_StackAgain((ITEM)_StuckContainer)
+THEN
+NOT DB_CE_StackAgain((ITEM)_StuckContainer);
+
+IF
+LevelGameplayStarted(_, _)
+AND
+DB_CE_PassPending((ITEM)_StuckContainer)
+THEN
+NOT DB_CE_PassPending((ITEM)_StuckContainer);
+
 // On load, retroactively apply CE_SORT to items already inside BoH sub-containers
 // that don't have it yet (pre-existing saves, engine-seeded items, etc.).
 // Prevents those items from being re-sorted if the player manually moves them.

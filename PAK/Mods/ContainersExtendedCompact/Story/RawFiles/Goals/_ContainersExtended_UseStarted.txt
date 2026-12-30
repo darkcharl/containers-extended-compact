@@ -14,20 +14,27 @@ KBSECTION
 //
 // Stack amounts: GetStackAmount returns (_ExactItemAmount, _TotalAmount). Exact is this
 //      entity's own count; total is the count of the whole engine stack it belongs to.
-//      One visible stack can consist of several entities, and IterateInventory visits
-//      each of them, so adding totals counts the same items more than once (this
-//      duplicated potions). Only entities that are a whole stack by themselves
-//      (exact == total) are merged. The rest are already stacked by the engine.
+//      One visible stack can consist of several entities (exact < total). SetStackAmount
+//      changes the count of the one entity, and the stack's total follows.
+//
+// Counting: only an entity's own count is ever moved, from the item to the canonical one,
+//      so no items can appear or disappear. (Moving totals counted the same items more
+//      than once and duplicated potions.) Totals are only used to stay within the cap.
+//
+// Passes: IterateInventory may visit only the first entity of a stack, and amounts are not
+//      up to date until the pass is over. So a pass fills at most one stack per template,
+//      and as long as something was merged (DB_CE_StackAgain), another pass follows. Each
+//      one removes an entity or completes a stack; DB_CE_PassesLeft limits them to 20.
 //
 // Equipment guard: weapons and armor are never merged. Merging deletes one of the two
 //      items, and GetMaxStackAmount alone does not reliably rule equipment out.
 //
 // Cleanup: ObjectTimerLaunch fires 1 second after IterateInventory is called,
-//          clearing all temporary DBs. The IterateInventory done event (CE_StackItemDone)
+//          clearing all temporary DBs, then starts the next pass if one is needed. The IterateInventory done event (CE_StackItemDone)
 //          fires but delivers a NULL entity, so it cannot be used for container-keyed cleanup.
 //
 // Guard: NOT DB_CE_ContainerOwner prevents re-entry while a pass is in progress.
-//        The timer clears it after ~1 second.
+//        It is cleared after the last pass.
 //
 // Container key: UseStarted and ObjectTimerFinished provide the container as a
 //     full name-prefixed GUID (e.g. OBJ_..._<uuid>). GetDirectInventoryOwner
@@ -65,6 +72,7 @@ AND
 NOT DB_CE_ContainerOwner((ITEM)_Container, _)
 THEN
 DB_CE_ContainerOwner((ITEM)_Container, (CHARACTER)_Player);
+DB_CE_PassesLeft((ITEM)_Container, 20);
 ObjectTimerLaunch(_Container, "CE_Cleanup", 1000);
 IterateInventory(_Container, "CE_StackItem", "CE_StackItemDone");
 
@@ -72,7 +80,7 @@ IterateInventory(_Container, "CE_StackItem", "CE_StackItemDone");
 
 // Rule 1: Designate the first partial stack of each template as canonical.
 // GetMaxStackAmount is used directly as the cap (confirmed to return only 20 or 99).
-// Exact == total and equipment guards: see header comment above.
+// Equipment guard: see header comment above.
 // S_ guard: see header comment above.
 IF
 EntityEvent(_Item, "CE_StackItem")
@@ -105,24 +113,21 @@ GetStackAmount((ITEM)_Item, _ItemExact, _ItemCurrentAmount)
 AND
 _ItemCurrentAmount < _RawMax
 AND
-_ItemExact == _ItemCurrentAmount
-AND
 NOT DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, _, "")
 THEN
 DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, (ITEM)_Item, "");
 DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _ItemCurrentAmount);
+DB_CE_CanonicalOwn((ITEM)_ActiveContainer, _Template, _ItemExact);
 DB_CE_CanonicalMax((ITEM)_ActiveContainer, _Template, _RawMax);
 
 // Rule order matters: 2b must stay above 2a. Both react to the same event and read
 // DB_CE_CanonicalAmt. If 2a ran first, 2b could fire again for the item 2a just merged,
-// using the updated amount, and create extra items. After 2b fires, the item is the
-// canonical one, which 2a excludes.
+// using the updated amount, and create extra items. After 2b fires, the canonical stack
+// is full, which 2a excludes.
 
-// Rule 2b: Overflow — fill canonical to cap, reduce item to remainder.
-// Re-designates the remainder as the new canonical so subsequent items in
-// the same pass can continue merging into it.
-// Exact == total and equipment guards: see header comment above.
-// S_ guard: see header comment above.
+// Rule 2b: Overflow — fill the canonical stack to the cap, the item keeps the rest.
+// The rest is handled in the next pass.
+// Equipment and S_ guards: see header comment above.
 IF
 EntityEvent(_Item, "CE_StackItem")
 AND
@@ -160,26 +165,31 @@ GetStackAmount((ITEM)_Item, _ItemExact, _ItemAmount)
 AND
 _ItemAmount < _CanonMax
 AND
-_ItemExact == _ItemAmount
+DB_CE_CanonicalOwn((ITEM)_ActiveContainer, _Template, _CanonOwn)
 AND
-IntegerSum(_CanonAmount, _ItemAmount, _NewAmount)
+IntegerSum(_CanonAmount, _ItemExact, _NewAmount)
 AND
 _NewAmount > _CanonMax
 AND
 IntegerSubtract(_NewAmount, _CanonMax, _Remainder)
+AND
+IntegerSubtract(_CanonMax, _CanonAmount, _Room)
+AND
+IntegerSum(_CanonOwn, _Room, _NewOwn)
 THEN
-SetStackAmount((ITEM)_Canonical, _CanonMax);
+SetStackAmount((ITEM)_Canonical, _NewOwn);
 SetStackAmount((ITEM)_Item, _Remainder);
-NOT DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, (ITEM)_Canonical, "");
-DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, (ITEM)_Item, "");
 NOT DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _CanonAmount);
-DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _Remainder);
+DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _CanonMax);
+NOT DB_CE_CanonicalOwn((ITEM)_ActiveContainer, _Template, _CanonOwn);
+DB_CE_CanonicalOwn((ITEM)_ActiveContainer, _Template, _NewOwn);
+DB_CE_StackAgain((ITEM)_ActiveContainer);
 
 // Rule 2a: Merge non-canonical item into canonical when combined fits within cap.
 // Reads canonical amount from DB_CE_CanonicalAmt (not engine value) because
 // SetStackAmount writes are deferred — re-querying the engine mid-pass returns
 // the pre-commit value and would cause incorrect merge arithmetic.
-// S_ guard: see header comment above.
+// Equipment and S_ guards: see header comment above.
 IF
 EntityEvent(_Item, "CE_StackItem")
 AND
@@ -213,18 +223,23 @@ DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _CanonAmount)
 AND
 GetStackAmount((ITEM)_Item, _ItemExact, _ItemAmount)
 AND
-_ItemExact == _ItemAmount
-AND
 _ItemAmount < _CanonMax
 AND
-IntegerSum(_CanonAmount, _ItemAmount, _NewAmount)
+DB_CE_CanonicalOwn((ITEM)_ActiveContainer, _Template, _CanonOwn)
+AND
+IntegerSum(_CanonAmount, _ItemExact, _NewAmount)
 AND
 _NewAmount <= _CanonMax
+AND
+IntegerSum(_CanonOwn, _ItemExact, _NewOwn)
 THEN
-SetStackAmount((ITEM)_Canonical, _NewAmount);
+SetStackAmount((ITEM)_Canonical, _NewOwn);
 RequestDelete(_Item);
 NOT DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _CanonAmount);
 DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _NewAmount);
+NOT DB_CE_CanonicalOwn((ITEM)_ActiveContainer, _Template, _CanonOwn);
+DB_CE_CanonicalOwn((ITEM)_ActiveContainer, _Template, _NewOwn);
+DB_CE_StackAgain((ITEM)_ActiveContainer);
 
 // ---- Cleanup (ObjectTimerLaunch fires ObjectTimerFinished after ~1s) ----
 // NOTE: ObjectTimerLaunch fires ObjectTimerFinished (NOT EntityEvent) in BG3.
@@ -246,8 +261,50 @@ NOT DB_CE_CanonicalMax((ITEM)_Container, _Template, _Max);
 IF
 ObjectTimerFinished((ITEM)_Container, "CE_Cleanup")
 AND
-DB_CE_ContainerOwner((ITEM)_Container, (CHARACTER)_Owner)
+DB_CE_CanonicalOwn((ITEM)_Container, _Template, _Own)
 THEN
+NOT DB_CE_CanonicalOwn((ITEM)_Container, _Template, _Own);
+
+// Something was merged: do another pass. It starts from its own timer, so that
+// every listener has cleared its data from this pass first.
+IF
+ObjectTimerFinished((ITEM)_Container, "CE_Cleanup")
+AND
+DB_CE_StackAgain((ITEM)_Container)
+AND
+DB_CE_PassesLeft((ITEM)_Container, _Left)
+AND
+_Left > 0
+AND
+IntegerSubtract(_Left, 1, _NewLeft)
+THEN
+NOT DB_CE_StackAgain((ITEM)_Container);
+NOT DB_CE_PassesLeft((ITEM)_Container, _Left);
+DB_CE_PassesLeft((ITEM)_Container, _NewLeft);
+DB_CE_PassPending((ITEM)_Container);
+ObjectTimerLaunch(_Container, "CE_NextPass", 100);
+
+IF
+ObjectTimerFinished((ITEM)_Container, "CE_NextPass")
+AND
+DB_CE_PassPending((ITEM)_Container)
+THEN
+NOT DB_CE_PassPending((ITEM)_Container);
+ObjectTimerLaunch(_Container, "CE_Cleanup", 1000);
+IterateInventory(_Container, "CE_StackItem", "CE_StackItemDone");
+
+// No further pass: release the container. Must stay below the rule that starts one.
+IF
+ObjectTimerFinished((ITEM)_Container, "CE_Cleanup")
+AND
+NOT DB_CE_PassPending((ITEM)_Container)
+AND
+DB_CE_ContainerOwner((ITEM)_Container, (CHARACTER)_Owner)
+AND
+DB_CE_PassesLeft((ITEM)_Container, _Left)
+THEN
+NOT DB_CE_StackAgain((ITEM)_Container);
+NOT DB_CE_PassesLeft((ITEM)_Container, _Left);
 NOT DB_CE_ContainerOwner((ITEM)_Container, (CHARACTER)_Owner);
 
 EXITSECTION

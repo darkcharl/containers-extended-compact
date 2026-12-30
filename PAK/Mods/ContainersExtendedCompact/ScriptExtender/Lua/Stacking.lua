@@ -26,6 +26,16 @@ end)
 -- in the Osiris rules, but held in Lua so no Osiris DB writes are needed.
 local seCanonicals = {}
 
+-- Asks the Osiris script for another pass once this one is over. The DBs use the full
+-- prefixed GUID, so look the container up instead of using the bare UUID.
+local function requestNextPass(container)
+    for _, row in ipairs(Osi.DB_CE_ContainerOwner:Get(nil, nil)) do
+        if bareUUID(row[1]) == bareUUID(container) then
+            Osi.DB_CE_StackAgain(row[1])
+        end
+    end
+end
+
 -- STACKING: name-aware merge for each item in the IterateInventory pass.
 -- Mirrors Osiris Rules 1, 2a, and 2b with (template, guidName) as the key.
 Ext.Osiris.RegisterListener("EntityEvent", 2, "after", function(entity, event)
@@ -45,14 +55,14 @@ Ext.Osiris.RegisterListener("EntityEvent", 2, "after", function(entity, event)
     if Osi.IsEquipable(entity) == 1 then return end
 
     -- GetStackAmount returns (exact, total): this entity's own count, and the count of
-    -- the whole engine stack it belongs to. IterateInventory visits every entity in a
-    -- stack, so adding totals counts the same items more than once (this duplicated
-    -- potions). Only merge entities that are a whole stack by themselves.
+    -- the whole engine stack it belongs to. Only own counts are ever moved, so no items
+    -- can appear or disappear; totals are only used to stay within the cap. See the
+    -- header of the Osiris script (UseStarted) for the details.
     local exact, actual = Osi.GetStackAmount(entity)
     exact  = tonumber(exact)
     actual = tonumber(actual)
     max    = tonumber(max)
-    if not exact or exact ~= actual then return end
+    if not exact then return end
 
     -- Skip items already at or above cap (nothing to merge).
     if not actual or actual >= max then return end
@@ -68,29 +78,24 @@ Ext.Osiris.RegisterListener("EntityEvent", 2, "after", function(entity, event)
     seCanonicals[container] = seCanonicals[container] or {}
     local cans = seCanonicals[container]
 
-    if not cans[key] then
+    local g = cans[key]
+    if not g then
         -- Rule 1: designate first qualifying partial stack as canonical.
-        cans[key] = { item = entity, amt = actual, max = max }
-    else
-        local g = cans[key]
-        local combined = g.amt + actual
-
-        if combined <= g.max then
-            -- Rule 2a: combined fits within cap — full merge into canonical.
-            Osi.SetStackAmount(g.item, combined)
+        cans[key] = { item = entity, amt = actual, own = exact, max = max }
+    elseif g.amt < g.max then
+        local moved = math.min(exact, g.max - g.amt)
+        g.amt = g.amt + moved
+        g.own = g.own + moved
+        Osi.SetStackAmount(g.item, g.own)
+        if moved == exact then
+            -- Rule 2a: everything fits — the item is used up.
             Osi.RequestDelete(entity)
-            g.amt = combined
-
-        elseif g.amt < g.max then
-            -- Rule 2b: overflow — fill canonical to cap, item becomes remainder.
-            local remainder = combined - g.max
-            Osi.SetStackAmount(g.item, g.max)
-            Osi.SetStackAmount(entity, remainder)
-            g.item = entity
-            g.amt  = remainder
+        else
+            -- Rule 2b: overflow — canonical is full, the item keeps the rest. The next
+            -- pass deals with it.
+            Osi.SetStackAmount(entity, exact - moved)
         end
-        -- If canonical is already full (g.amt >= g.max), neither branch fires;
-        -- no further merging is possible for this key in this pass.
+        requestNextPass(container)
     end
 end)
 
