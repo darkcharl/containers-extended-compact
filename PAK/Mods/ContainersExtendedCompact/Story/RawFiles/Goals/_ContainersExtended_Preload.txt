@@ -3,6 +3,16 @@ SubGoalCombiner SGC_AND
 INITSECTION
 
 KBSECTION
+// DB_CE_HasScriptEngine is stored in the save. Clear it on every load, so that the story rules
+// merge stacks again if Script Extender was removed. If it is there, its Lua listener sets the
+// value again right after this rule ("after" listener on the same event).
+IF
+LevelGameplayStarted(_, _)
+AND
+DB_CE_HasScriptEngine((INTEGER)_Active)
+THEN
+NOT DB_CE_HasScriptEngine((INTEGER)_Active);
+
 // Clear any stuck per-container sort state on every load.
 // Prevents a permanent deadlock if the game was saved while a sort was in
 // progress (after IterateInventory was called but before the 1-second

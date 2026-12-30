@@ -8,8 +8,8 @@
 --      proficiency group checks are dumped to identify missing SORT_TAGS entries.
 --   b) Item HAS a known sort tag but is STILL in the player inventory after all
 --      Osiris rules ran → <<SORT FAILED>>.  Indicates the target container was
---      absent OR rejected the item (e.g. CAMPSUPPLIES + rotten eggs).  The Lua
---      CAMPSUPPLIES_Fallback in Stacking.lua handles case (b) for that tag.
+--      absent OR rejected the item (e.g. CAMPSUPPLIES + rotten eggs).  The
+--      CE_SupplyCheck rule in the SortItems goal handles case (b) for that tag.
 --   The GetDirectInventoryOwner check filters out false positives: items that
 --   were successfully moved to a sub-container during the Osiris rule pass.
 --

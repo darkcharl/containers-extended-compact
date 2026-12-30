@@ -106,39 +106,3 @@ Ext.Osiris.RegisterListener("ObjectTimerFinished", 2, "after", function(object, 
     if timer ~= "CE_Cleanup" then return end
     seCanonicals[bareUUID(object)] = nil
 end)
-
--- CAMPSUPPLIES sort fallback ---------------------------------------------------
--- The CampSupplySack has a built-in engine-level supply filter that silently
--- rejects items like rotten eggs even though they carry the CAMPSUPPLIES tag.
--- IsSupply() is not an exposed Osiris query, so the sort rule calls ToInventory
--- blindly and the rejection is invisible.  The catch-all Osiris rule explicitly
--- excludes CAMPSUPPLIES items, leaving them stuck in the player's main inventory.
---
--- This listener fires AFTER all Osiris rules triggered by AddedTo have run.
--- GetDirectInventoryOwner (returns a bare UUID) tells us where the item actually
--- ended up.  If it still matches the player inventory the sort rule failed;
--- we route the item to the BoH instead.
--- ------------------------------------------------------------------------------
-local CAMPSUPPLIES_GUID = "14e17bf7-a466-404a-b097-29642492a2b2"
-
-Ext.Osiris.RegisterListener("AddedTo", 3, "after", function(item, inventory, _)
-    if Osi.IsStoryItem(item) == 1 then return end
-    if Osi.IsContainer(item) == 1 then return end
-    if Osi.IsTagged(item, CAMPSUPPLIES_GUID) ~= 1 then return end
-
-    -- Item must still be owned by the player character — if GetDirectInventoryOwner
-    -- returns anything other than bareUUID(inventory) the Osiris rule succeeded and
-    -- there is nothing to do.  bareUUID() normalises inventory from its full
-    -- prefixed GUIDSTRING to the bare UUID that GetDirectInventoryOwner returns.
-    if Osi.GetDirectInventoryOwner(item) ~= bareUUID(inventory) then return end
-
-    -- Find the BoH in the player's inventory and route the item there.
-    local boh = Osi.GetItemByTemplateInInventory(BOH_TPL, inventory)
-    if not boh then return end
-
-    local s, _ = Osi.GetStackAmount(item)
-    if CE_DIAGNOSTICS then
-        log(string.format("CAMPSUPPLIES_Fallback | entity=%-60s | CampSupplySack rejected — routing to BoH", item))
-    end
-    Osi.ToInventory(item, boh, s, 0, 0)
-end)

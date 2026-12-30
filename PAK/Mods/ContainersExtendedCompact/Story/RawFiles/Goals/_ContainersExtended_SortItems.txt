@@ -215,6 +215,34 @@ GetItemByTemplateInInventory((ITEMROOT)CampSupplySack_efcb70b7-868b-4214-968a-e2
 THEN
 PROC_CE_MoveItem(_Item, _Container);
 
+// Camp Supplies the sack refuses
+// The Camp Supply Sack silently rejects some items that carry the CAMPSUPPLIES tag, such as
+// rotten eggs, and the catch-all rule below skips that tag. So look again shortly after
+// sorting: food that is still loose in the character's inventory goes to the Bag of Holding.
+PROC
+PROC_CE_SortItem((GUIDSTRING)_Item, (GUIDSTRING)_Inventory)
+AND
+IsTagged(_Item, (TAG)CAMPSUPPLIES_14e17bf7-a466-404a-b097-29642492a2b2, 1)
+THEN
+ObjectTimerLaunch(_Item, "CE_SupplyCheck", 500);
+
+IF
+ObjectTimerFinished(_Item, "CE_SupplyCheck")
+AND
+NOT DB_GlobalFlag((FLAG)ContainersExtended_ForceSort_Disabled_5a5d0e15-8ed5-4556-b8ce-071c07ee825f)
+AND
+IsItem(_Item, 1)
+AND
+IsEquipped((ITEM)_Item, 0)
+AND
+GetDirectInventoryOwner(_Item, _Owner)
+AND
+IsCharacter(_Owner, 1)
+AND
+GetItemByTemplateInInventory((ITEMROOT)OBJ_ContainersExtended_BagOfHolding_6c08cd7c-bc9e-4c2a-aff5-889c8eb9cc27, _Owner, _Container)
+THEN
+PROC_CE_MoveItem(_Item, _Container);
+
 // Dyes
 PROC
 PROC_CE_SortItem((GUIDSTRING)_Item, (GUIDSTRING)_Inventory)
