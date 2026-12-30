@@ -1,0 +1,157 @@
+[size=5][b]Containers Extended - Compact[/b][/size]
+
+A single-file, more opinionated version of Containers Extended. It gives you and your companions containers that sort and stack items automatically.
+
+[b]This is a beta.[/b] It moves and merges items, so please back up your save before installing or updating.
+
+[size=4][b]Getting the containers[/b][/size]
+[list]
+[*][b]New game:[/b] characters start with a full set.
+[*][b]Existing save:[/b] a new game is recommended. Characters you already have won't receive containers, and Withers may not sell them if he has already appeared. New hirelings come with a set, or you can spawn containers with Script Extender using the UUID list below.
+[*][b]Camp chest:[/b] buy containers from Withers and put them in the chest. Items sent to camp are then sorted into them.
+[/list]
+
+[size=4][b]Container UUIDs[/b][/size]
+For spawning missing containers with Script Extender, or for making patches.
+
+[spoiler]
+Enter this in the Script Extender console (server context), replacing UUID with one from the list:
+[code]Osi.TemplateAddTo("UUID", Osi.GetHostCharacter(), 1, 1)[/code]
+
+[b]Added by this mod[/b]
+Adventuring Tools: c37f6372-be2c-4a27-9d62-0cfe15e0dae0
+Archery Weapons Chest: c92f1609-45d1-4b97-8135-20b4473ddfb3
+Armor Chest: 13adf152-2273-4dd8-a5f6-a9c4e00d6f40
+Bag of Holding: 6c08cd7c-bc9e-4c2a-aff5-889c8eb9cc27
+Barrels: 224730ad-64e0-4de6-aaec-3668e77dace2
+Book Bag: 2626e4de-979a-4c2a-b59a-7e7f89e8e18e
+Cloak Box: e3dedb5c-571a-4e98-8ff6-47de32e73dd7
+Coatings Case: bc5558b7-1ff8-482b-aa07-f067b78a944e
+Coin Sack: 0e356085-617d-44a5-bedb-256d31647b86
+Dye Rack: 6333d107-fc3d-43d3-a2bb-b29f76d434d8
+Footwear Box: 5159664a-4998-4ade-ac73-93da44cb2d6f
+Glove Box: 59adcda4-0efa-4697-8aba-48063e6d7481
+Grenade Container: 14415b1f-47cf-4672-b2cf-dd8db20a37e4
+Headwear Box: c05b14ba-ac1f-4282-8ccc-ccd05af9ecaa
+Instruments Case: 64fbb743-26d2-434a-8a00-d4bac4835da7
+Jewelry Box: a5c85fc6-c7bf-49a8-b74b-5832d7e39d42
+Melee Weapons Chest: 2e850e24-0c13-49ff-bf51-29948baaf7f4
+Potion Case: 9624d2e7-ab93-49df-9f34-90dcead9e5d7
+Quiver: ec028adf-be8e-468d-81d6-e3a5ea85eae1
+Scroll Case: e6ae8c31-f079-4aea-8e87-3b35463518cc
+Shields Chest: c56debec-7e08-4efd-8a75-3841ec448033
+Thrown Weapons Chest: 3552b5eb-b261-4f9e-bd46-8830d3f898d1
+Wardrobe: 8c3d8b21-0fb9-44be-ad00-ef0531fa2f1d
+
+[b]In-game containers[/b]
+Alchemy Pouch: b7543ff4-5010-4c01-9bcd-4da1047aebfc
+Camp Supply Sack: efcb70b7-868b-4214-968a-e23f6ad586bc
+Keychain: ee329627-dbee-405f-b9a6-b260de9ad34c
+[/spoiler]
+
+[size=4][b]How it works[/b][/size]
+[list]
+[*]Containers act like a Bag of Holding and reduce the weight of items inside.
+[*]Items are sorted only for characters in your party.
+[*]Only items directly in a character's inventory are sorted. Items inside other bags are left alone.
+[*]Items you take out of a container should stay out.
+[*]Stacks are merged when you open a container, to keep the game running smoothly.
+[*]Weapons and armor are sorted, but the mod never merges them into stacks.
+[*]Story items are never sorted, to avoid breaking quests.
+[*]Anything without its own container goes into the Bag of Holding.
+[/list]
+
+[size=4][b]Compatibility[/b][/size]
+[list]
+[*]Script Extender is optional. With it, items that share a type but have different names are kept in separate stacks.
+[*]Don't use this together with the separate Containers Extended mods, or switch from them mid-game. One player's save failed to load after switching.
+[/list]
+
+[b]Reported issues with other mods[/b]
+These are player reports and haven't all been confirmed.
+[list]
+[*][b]Mods that change starting equipment:[/b] some characters may not receive containers. Try loading this mod last.
+[*][b]Aura of Revealing:[/b] some items may not be sorted.
+[*][b]Mods that move food into a supply sack:[/b] both mods may keep moving the same food back and forth.
+[*][b]Auto Loot Seller (Marvelous Bag of Commerce) and Cheater's Spell Scroll:[/b] items were pulled out of their bags. This should be fixed in 0.0.0.6. Please report if it still happens.
+[/list]
+
+[size=4][b]Containers[/b][/size]
+
+[b]Adventuring Tools[/b]
+Shovels, lockpicks, trap disarm kits and similar tools. The game has two kinds of lockpicks, so they may not fully stack. You can combine the two stacks manually.
+
+[b]Alchemy Pouch (In-Game)[/b]
+Ingredients for potions and grenades. Stacks items when opened.
+
+[b]Archery Weapons Chest[/b]
+Bows and crossbows, but not thrown weapons.
+
+[b]Armor Chest[/b]
+Body armor that needs armor proficiency. Robes and other body items without it go into the Wardrobe.
+
+[b]Bag of Holding[/b]
+Everything that doesn't fit another container.
+
+[b]Barrels[/b]
+Water, explosive and other barrels.
+
+[b]Book Bag[/b]
+Books and notes, but not scrolls.
+
+[b]Camp Supply Sack (In-Game)[/b]
+Food and camp supplies, including food that can also be used as a weapon, such as salami. Stacks items when opened and reduces their weight.
+
+[b]Cloak Box[/b]
+Cloaks.
+
+[b]Coatings Case[/b]
+Poisons and other weapon coatings.
+
+[b]Coin Sack[/b]
+Gold and anything the game treats as a valuable, such as gems, incense, chalices, goblets, soul coins, ingots and silver cutlery.
+
+[b]Dye Rack[/b]
+Clothing dyes.
+
+[b]Footwear Box[/b]
+All footwear, including camp shoes.
+
+[b]Glove Box[/b]
+Gloves.
+
+[b]Grenade Container[/b]
+Grenades and items that are mainly thrown, such as water bottles and basilisk oil. Potions and elixirs go into the Potion Case.
+
+[b]Headwear Box[/b]
+Helmets, hats and circlets.
+
+[b]Instruments Case[/b]
+Musical instruments, such as lutes and violins.
+
+[b]Jewelry Box[/b]
+Rings and necklaces.
+
+[b]Keychain (In-Game)[/b]
+Keys. Stacks items when opened and reduces their weight.
+
+[b]Melee Weapons Chest[/b]
+Melee weapons, except those that can be thrown.
+
+[b]Potion Case[/b]
+Potions and elixirs.
+
+[b]Quiver[/b]
+Special arrows.
+
+[b]Scroll Case[/b]
+Usable magic scrolls, but not other parchments.
+
+[b]Shields Chest[/b]
+Shields.
+
+[b]Thrown Weapons Chest[/b]
+Weapons that can be thrown, even if they also work as melee weapons.
+
+[b]Wardrobe[/b]
+Camp clothing and robes.
