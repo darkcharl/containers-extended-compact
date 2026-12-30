@@ -330,6 +330,8 @@ IsStoryItem((ITEM)_Item, 0)
 AND
 IsTagged(_Item, (TAG)MELEEWEAPON_c73365d5-38c3-49b4-9542-4f0c1e39c1d8, 1)
 AND
+IsTagged(_Item, (TAG)CAMPSUPPLIES_14e17bf7-a466-404a-b097-29642492a2b2, 0)
+AND
 IsTagged(_Item, (TAG)THROWNWEAPON_a9088b32-1917-46ca-9f08-5b0f46a5936a, 0)
 AND
 IsContainer((ITEM)_Chest, 1)
@@ -529,6 +531,25 @@ AND
 DB_Camp_UserCampChest(_,_Chest)
 AND
 GetItemByTemplateInInventory((ITEMROOT)OBJ_ContainersExtended_JewelryBox_a5c85fc6-c7bf-49a8-b74b-5832d7e39d42, _Chest, _Container)
+AND
+GetStackAmount((ITEM)_Item, _, _Amount)
+THEN
+ToInventory((ITEM)_Item, _Container, _Amount);
+
+IF
+AddedTo(_Item, _Chest, _)
+AND
+IsContainer((ITEM)_Item, 0)
+AND
+IsStoryItem((ITEM)_Item, 0)
+AND
+IsTagged(_Item, (TAG)INSTRUMENT_bd41f244-ffa4-4537-a618-a3dba15a25fc, 1)
+AND
+IsContainer((ITEM)_Chest, 1)
+AND
+DB_Camp_UserCampChest(_,_Chest)
+AND
+GetItemByTemplateInInventory((ITEMROOT)OBJ_ContainersExtended_InstrumentsCase_64fbb743-26d2-434a-8a00-d4bac4835da7, _Chest, _Container)
 AND
 GetStackAmount((ITEM)_Item, _, _Amount)
 THEN

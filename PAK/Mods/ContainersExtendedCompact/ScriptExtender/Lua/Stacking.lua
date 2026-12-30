@@ -41,10 +41,18 @@ Ext.Osiris.RegisterListener("EntityEvent", 2, "after", function(entity, event)
     if story == 1 then return end
     if name:sub(1, 2) == "S_" then return end
 
-    local gsMax, actual = Osi.GetStackAmount(entity)
-    gsMax  = tonumber(gsMax)
+    -- Never merge weapons or armor: merging deletes one of the two items.
+    if Osi.IsEquipable(entity) == 1 then return end
+
+    -- GetStackAmount returns (exact, total): this entity's own count, and the count of
+    -- the whole engine stack it belongs to. IterateInventory visits every entity in a
+    -- stack, so adding totals counts the same items more than once (this duplicated
+    -- potions). Only merge entities that are a whole stack by themselves.
+    local exact, actual = Osi.GetStackAmount(entity)
+    exact  = tonumber(exact)
     actual = tonumber(actual)
     max    = tonumber(max)
+    if not exact or exact ~= actual then return end
 
     -- Skip items already at or above cap (nothing to merge).
     if not actual or actual >= max then return end
@@ -62,10 +70,7 @@ Ext.Osiris.RegisterListener("EntityEvent", 2, "after", function(entity, event)
 
     if not cans[key] then
         -- Rule 1: designate first qualifying partial stack as canonical.
-        -- gsMax guard: scripted amount must be <= actual (see Osiris header comment).
-        if gsMax and gsMax <= actual then
-            cans[key] = { item = entity, amt = actual, max = max }
-        end
+        cans[key] = { item = entity, amt = actual, max = max }
     else
         local g = cans[key]
         local combined = g.amt + actual
@@ -78,14 +83,11 @@ Ext.Osiris.RegisterListener("EntityEvent", 2, "after", function(entity, event)
 
         elseif g.amt < g.max then
             -- Rule 2b: overflow — fill canonical to cap, item becomes remainder.
-            -- gsMax guard on the item before promoting it to canonical.
             local remainder = combined - g.max
             Osi.SetStackAmount(g.item, g.max)
             Osi.SetStackAmount(entity, remainder)
-            if gsMax and gsMax <= actual then
-                g.item = entity
-                g.amt  = remainder
-            end
+            g.item = entity
+            g.amt  = remainder
         end
         -- If canonical is already full (g.amt >= g.max), neither branch fires;
         -- no further merging is possible for this key in this pass.

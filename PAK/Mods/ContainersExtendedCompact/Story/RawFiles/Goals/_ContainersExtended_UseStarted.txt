@@ -12,12 +12,15 @@ KBSECTION
 // Cap: GetMaxStackAmount is queried directly per item and used as the merge cap.
 //      Confirmed reliable — returns only 20 or 99 in practice.
 //
-// gsMax guard: Rule 1 and Rule 2b only act on items where the Osiris scripted amount
-//      (first GetStackAmount return) <= engine actual (second return). When scripted >
-//      actual it means a prior CEFS pass called SetStackAmount(N) and then actual dropped
-//      below N (items used). Calling SetStackAmount(target > actual) on such an item
-//      inflates gsMax: newScripted = oldScripted + (target - actual) > target. The
-//      guard is free for fresh/unprocessed items because their scripted always equals actual.
+// Stack amounts: GetStackAmount returns (_ExactItemAmount, _TotalAmount). Exact is this
+//      entity's own count; total is the count of the whole engine stack it belongs to.
+//      One visible stack can consist of several entities, and IterateInventory visits
+//      each of them, so adding totals counts the same items more than once (this
+//      duplicated potions). Only entities that are a whole stack by themselves
+//      (exact == total) are merged. The rest are already stacked by the engine.
+//
+// Equipment guard: weapons and armor are never merged. Merging deletes one of the two
+//      items, and GetMaxStackAmount alone does not reliably rule equipment out.
 //
 // Cleanup: ObjectTimerLaunch fires 1 second after IterateInventory is called,
 //          clearing all temporary DBs. The IterateInventory done event (CE_StackItemDone)
@@ -69,7 +72,7 @@ IterateInventory(_Container, "CE_StackItem", "CE_StackItemDone");
 
 // Rule 1: Designate the first partial stack of each template as canonical.
 // GetMaxStackAmount is used directly as the cap (confirmed to return only 20 or 99).
-// gsMax guard: see header comment above.
+// Exact == total and equipment guards: see header comment above.
 // S_ guard: see header comment above.
 IF
 EntityEvent(_Item, "CE_StackItem")
@@ -77,6 +80,8 @@ AND
 IsItem((ITEM)_Item, 1)
 AND
 IsStoryItem((ITEM)_Item, 0)
+AND
+IsEquipable((ITEM)_Item, 0)
 AND
 NOT DB_GlobalFlag((FLAG)ContainersExtended_ForceSort_Disabled_5a5d0e15-8ed5-4556-b8ce-071c07ee825f)
 AND
@@ -96,11 +101,11 @@ _ItemPrefix != "S_"
 AND
 DB_CE_ContainerOwner((ITEM)_ActiveContainer, _)
 AND
-GetStackAmount((ITEM)_Item, _ItemGsMax, _ItemCurrentAmount)
+GetStackAmount((ITEM)_Item, _ItemExact, _ItemCurrentAmount)
 AND
 _ItemCurrentAmount < _RawMax
 AND
-_ItemGsMax <= _ItemCurrentAmount
+_ItemExact == _ItemCurrentAmount
 AND
 NOT DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, _, "")
 THEN
@@ -108,59 +113,15 @@ DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, (ITEM)_Item, "");
 DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _ItemCurrentAmount);
 DB_CE_CanonicalMax((ITEM)_ActiveContainer, _Template, _RawMax);
 
-// Rule 2a: Merge non-canonical item into canonical when combined fits within cap.
-// Reads canonical amount from DB_CE_CanonicalAmt (not engine value) because
-// SetStackAmount writes are deferred — re-querying the engine mid-pass returns
-// the pre-commit value and would cause incorrect merge arithmetic.
-// S_ guard: see header comment above.
-IF
-EntityEvent(_Item, "CE_StackItem")
-AND
-IsItem((ITEM)_Item, 1)
-AND
-IsStoryItem((ITEM)_Item, 0)
-AND
-NOT DB_GlobalFlag((FLAG)ContainersExtended_ForceSort_Disabled_5a5d0e15-8ed5-4556-b8ce-071c07ee825f)
-AND
-NOT DB_CE_HasScriptEngine((INTEGER)_)
-AND
-GetTemplate(_Item, _Template)
-AND
-GUIDToString(_Item, _ItemStr)
-AND
-Substring(_ItemStr, 1, 2, _ItemPrefix)
-AND
-_ItemPrefix != "S_"
-AND
-DB_CE_ContainerOwner((ITEM)_ActiveContainer, _)
-AND
-DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, (ITEM)_Canonical, "")
-AND
-NOT DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, (ITEM)_Item, "")
-AND
-DB_CE_CanonicalMax((ITEM)_ActiveContainer, _Template, _CanonMax)
-AND
-DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _CanonAmount)
-AND
-GetStackAmount((ITEM)_Item, _, _ItemAmount)
-AND
-_ItemAmount < _CanonMax
-AND
-IntegerSum(_CanonAmount, _ItemAmount, _NewAmount)
-AND
-_NewAmount <= _CanonMax
-THEN
-SetStackAmount((ITEM)_Canonical, _NewAmount);
-RequestDelete(_Item);
-NOT DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _CanonAmount);
-DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _NewAmount);
+// Rule order matters: 2b must stay above 2a. Both react to the same event and read
+// DB_CE_CanonicalAmt. If 2a ran first, 2b could fire again for the item 2a just merged,
+// using the updated amount, and create extra items. After 2b fires, the item is the
+// canonical one, which 2a excludes.
 
 // Rule 2b: Overflow — fill canonical to cap, reduce item to remainder.
 // Re-designates the remainder as the new canonical so subsequent items in
 // the same pass can continue merging into it.
-// gsMax guard: only transfer canonical status to items whose scripted <= actual. An item with
-// scripted > actual would inflate on any future SetStackAmount call above actual. Skipping it
-// here is safe because it can still be absorbed as a non-canonical via Rule 2a.
+// Exact == total and equipment guards: see header comment above.
 // S_ guard: see header comment above.
 IF
 EntityEvent(_Item, "CE_StackItem")
@@ -168,6 +129,8 @@ AND
 IsItem((ITEM)_Item, 1)
 AND
 IsStoryItem((ITEM)_Item, 0)
+AND
+IsEquipable((ITEM)_Item, 0)
 AND
 NOT DB_GlobalFlag((FLAG)ContainersExtended_ForceSort_Disabled_5a5d0e15-8ed5-4556-b8ce-071c07ee825f)
 AND
@@ -193,11 +156,11 @@ DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _CanonAmount)
 AND
 _CanonAmount < _CanonMax
 AND
-GetStackAmount((ITEM)_Item, _ItemGsMax, _ItemAmount)
+GetStackAmount((ITEM)_Item, _ItemExact, _ItemAmount)
 AND
 _ItemAmount < _CanonMax
 AND
-_ItemGsMax <= _ItemAmount
+_ItemExact == _ItemAmount
 AND
 IntegerSum(_CanonAmount, _ItemAmount, _NewAmount)
 AND
@@ -211,6 +174,57 @@ NOT DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, (ITEM)_Canonical, "")
 DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, (ITEM)_Item, "");
 NOT DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _CanonAmount);
 DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _Remainder);
+
+// Rule 2a: Merge non-canonical item into canonical when combined fits within cap.
+// Reads canonical amount from DB_CE_CanonicalAmt (not engine value) because
+// SetStackAmount writes are deferred — re-querying the engine mid-pass returns
+// the pre-commit value and would cause incorrect merge arithmetic.
+// S_ guard: see header comment above.
+IF
+EntityEvent(_Item, "CE_StackItem")
+AND
+IsItem((ITEM)_Item, 1)
+AND
+IsStoryItem((ITEM)_Item, 0)
+AND
+IsEquipable((ITEM)_Item, 0)
+AND
+NOT DB_GlobalFlag((FLAG)ContainersExtended_ForceSort_Disabled_5a5d0e15-8ed5-4556-b8ce-071c07ee825f)
+AND
+NOT DB_CE_HasScriptEngine((INTEGER)_)
+AND
+GetTemplate(_Item, _Template)
+AND
+GUIDToString(_Item, _ItemStr)
+AND
+Substring(_ItemStr, 1, 2, _ItemPrefix)
+AND
+_ItemPrefix != "S_"
+AND
+DB_CE_ContainerOwner((ITEM)_ActiveContainer, _)
+AND
+DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, (ITEM)_Canonical, "")
+AND
+NOT DB_CE_CanonicalItem((ITEM)_ActiveContainer, _Template, (ITEM)_Item, "")
+AND
+DB_CE_CanonicalMax((ITEM)_ActiveContainer, _Template, _CanonMax)
+AND
+DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _CanonAmount)
+AND
+GetStackAmount((ITEM)_Item, _ItemExact, _ItemAmount)
+AND
+_ItemExact == _ItemAmount
+AND
+_ItemAmount < _CanonMax
+AND
+IntegerSum(_CanonAmount, _ItemAmount, _NewAmount)
+AND
+_NewAmount <= _CanonMax
+THEN
+SetStackAmount((ITEM)_Canonical, _NewAmount);
+RequestDelete(_Item);
+NOT DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _CanonAmount);
+DB_CE_CanonicalAmt((ITEM)_ActiveContainer, _Template, _NewAmount);
 
 // ---- Cleanup (ObjectTimerLaunch fires ObjectTimerFinished after ~1s) ----
 // NOTE: ObjectTimerLaunch fires ObjectTimerFinished (NOT EntityEvent) in BG3.

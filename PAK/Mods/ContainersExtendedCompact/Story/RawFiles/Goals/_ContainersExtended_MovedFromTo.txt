@@ -8,6 +8,13 @@ MovedFromTo(_Item, _, _Inventory, 0)
 AND
 DB_Players((CHARACTER)_Inventory)
 AND
+// Only sort items lying directly in the character's inventory. These events also fire
+// for items inside other bags (summoned tutorial chest, Bag of Commerce); leave those alone.
+// Checked by type because GetDirectInventoryOwner returns a bare UUID that may not match _Inventory.
+GetDirectInventoryOwner(_Item, _DirectOwner)
+AND
+IsCharacter(_DirectOwner, 1)
+AND
 IsEquipped((ITEM)_Item, 0)
 AND
 IsContainer((ITEM)_Item, 0)

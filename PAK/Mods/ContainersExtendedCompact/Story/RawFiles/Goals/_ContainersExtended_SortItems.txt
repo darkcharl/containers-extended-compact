@@ -275,6 +275,16 @@ GetItemByTemplateInInventory((ITEMROOT)OBJ_ContainersExtended_HeadwearBox_c05b14
 THEN
 PROC_CE_MoveItem(_Item, _Container);
 
+// Instruments
+PROC
+PROC_CE_SortItem((GUIDSTRING)_Item, (GUIDSTRING)_Inventory)
+AND
+IsTagged(_Item, (TAG)INSTRUMENT_bd41f244-ffa4-4537-a618-a3dba15a25fc, 1)
+AND
+GetItemByTemplateInInventory((ITEMROOT)OBJ_ContainersExtended_InstrumentsCase_64fbb743-26d2-434a-8a00-d4bac4835da7, _Inventory, _Container)
+THEN
+PROC_CE_MoveItem(_Item, _Container);
+
 // Jewelry
 PROC
 PROC_CE_SortItem((GUIDSTRING)_Item, (GUIDSTRING)_Inventory)
@@ -301,6 +311,8 @@ PROC_CE_SortItem((GUIDSTRING)_Item, (GUIDSTRING)_Inventory)
 AND
 IsTagged(_Item, (TAG)MELEEWEAPON_c73365d5-38c3-49b4-9542-4f0c1e39c1d8, 1)
 AND
+IsTagged(_Item, (TAG)CAMPSUPPLIES_14e17bf7-a466-404a-b097-29642492a2b2, 0) // e.g. salami, goes to the supply sack
+AND
 IsTagged(_Item, (TAG)THROWNWEAPON_a9088b32-1917-46ca-9f08-5b0f46a5936a, 0)
 AND
 GetItemByTemplateInInventory((ITEMROOT)OBJ_ContainersExtended_MeleeWeaponsChest_2e850e24-0c13-49ff-bf51-29948baaf7f4, _Inventory, _Container)
@@ -325,6 +337,8 @@ AND
 NOT IsTagged(_Item, (TAG)MELEEWEAPON_c73365d5-38c3-49b4-9542-4f0c1e39c1d8, 1)
 AND
 IsEquipmentWithProficiency((ITEM)_Item, "Clubs", 1)
+AND
+IsTagged(_Item, (TAG)CAMPSUPPLIES_14e17bf7-a466-404a-b097-29642492a2b2, 0) // e.g. salami, goes to the supply sack
 AND
 GetItemByTemplateInInventory((ITEMROOT)OBJ_ContainersExtended_MeleeWeaponsChest_2e850e24-0c13-49ff-bf51-29948baaf7f4, _Inventory, _Container)
 THEN
