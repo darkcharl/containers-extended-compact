@@ -53,7 +53,7 @@ Keychain: ee329627-dbee-405f-b9a6-b260de9ad34c
 [list]
 [*]Containers act like a Bag of Holding and reduce the weight of items inside.
 [*]Items are sorted only for characters in your party.
-[*]Only items directly in a character's inventory are sorted. Items inside other bags are left alone.
+[*]Only items lying directly in a character's inventory or the camp chest are sorted. Items inside other bags are left alone.
 [*]Items you take out of a container should stay out.
 [*]Stacks are merged when you open a container, to keep the game running smoothly.
 [*]Weapons and armor are sorted, but the mod never merges them into stacks.
