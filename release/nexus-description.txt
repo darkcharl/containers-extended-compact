@@ -63,7 +63,8 @@ Keychain: ee329627-dbee-405f-b9a6-b260de9ad34c
 
 [size=4][b]Compatibility[/b][/size]
 [list]
-[*]Script Extender is optional. With it, items that share a type but have different names are kept in separate stacks.
+[*]PC only.
+[*][b]Script Extender is required.[/b] Stacking and some sorting depend on it.
 [*]Don't use this together with the separate Containers Extended mods, or switch from them mid-game. One player's save failed to load after switching.
 [/list]
 
