@@ -15,7 +15,7 @@ NOT DB_CE_HasScriptEngine((INTEGER)_Active);
 
 // Clear any stuck per-container sort state on every load.
 // Prevents a permanent deadlock if the game was saved while a sort was in
-// progress (after IterateInventory was called but before the 1-second
+// progress (after IterateInventory was called but before the
 // CE_Cleanup timer fired), which leaves DB_CE_ContainerOwner set in the
 // save file with no pending timer to clear it.
 IF

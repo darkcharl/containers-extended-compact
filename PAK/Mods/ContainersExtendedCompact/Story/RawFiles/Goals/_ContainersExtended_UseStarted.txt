@@ -29,9 +29,12 @@ KBSECTION
 // Equipment guard: weapons and armor are never merged. Merging deletes one of the two
 //      items, and GetMaxStackAmount alone does not reliably rule equipment out.
 //
-// Cleanup: ObjectTimerLaunch fires 1 second after IterateInventory is called,
-//          clearing all temporary DBs, then starts the next pass if one is needed. The IterateInventory done event (CE_StackItemDone)
-//          fires but delivers a NULL entity, so it cannot be used for container-keyed cleanup.
+// Cleanup: ObjectTimerLaunch fires 0.2 seconds after IterateInventory is called, clearing all
+//          temporary DBs, then starts the next pass 0.1 seconds later if one is needed. The game
+//          updates 30 times per second, and changed amounts have to be in place before the next
+//          pass reads them, so don't make these much shorter. The IterateInventory done event
+//          (CE_StackItemDone) fires but delivers a NULL entity, so it cannot be used for
+//          container-keyed cleanup.
 //
 // Guard: NOT DB_CE_ContainerOwner prevents re-entry while a pass is in progress.
 //        It is cleared after the last pass.
@@ -73,7 +76,7 @@ NOT DB_CE_ContainerOwner((ITEM)_Container, _)
 THEN
 DB_CE_ContainerOwner((ITEM)_Container, (CHARACTER)_Player);
 DB_CE_PassesLeft((ITEM)_Container, 20);
-ObjectTimerLaunch(_Container, "CE_Cleanup", 1000);
+ObjectTimerLaunch(_Container, "CE_Cleanup", 200);
 IterateInventory(_Container, "CE_StackItem", "CE_StackItemDone");
 
 // ---- Pass: merge partial stacks ----
@@ -241,7 +244,7 @@ NOT DB_CE_CanonicalOwn((ITEM)_ActiveContainer, _Template, _CanonOwn);
 DB_CE_CanonicalOwn((ITEM)_ActiveContainer, _Template, _NewOwn);
 DB_CE_StackAgain((ITEM)_ActiveContainer);
 
-// ---- Cleanup (ObjectTimerLaunch fires ObjectTimerFinished after ~1s) ----
+// ---- Cleanup (ObjectTimerLaunch fires ObjectTimerFinished after 0.2 s) ----
 // NOTE: ObjectTimerLaunch fires ObjectTimerFinished (NOT EntityEvent) in BG3.
 // All cleanup rules must use ObjectTimerFinished as the trigger.
 
@@ -290,7 +293,7 @@ AND
 DB_CE_PassPending((ITEM)_Container)
 THEN
 NOT DB_CE_PassPending((ITEM)_Container);
-ObjectTimerLaunch(_Container, "CE_Cleanup", 1000);
+ObjectTimerLaunch(_Container, "CE_Cleanup", 200);
 IterateInventory(_Container, "CE_StackItem", "CE_StackItemDone");
 
 // No further pass: release the container. Must stay below the rule that starts one.
