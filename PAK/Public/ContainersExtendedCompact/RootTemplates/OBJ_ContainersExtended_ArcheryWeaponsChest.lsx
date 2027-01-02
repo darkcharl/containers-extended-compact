@@ -21,6 +21,7 @@
 					<attribute id="Icon" type="FixedString" value="Item_CE_ArcheryWeaponsChest" />
 					<attribute id="VisualTemplate" type="FixedString" value="31bb8cbd-59cd-5ea3-9035-e6ea75c65887" />
 					<attribute id="PhysicsTemplate" type="FixedString" value="8ef97af2-0b4e-5340-adbc-f7a03ac826cb" />
+					<attribute id="ExamineRotation" type="fvec3" value="0 71 0" />
 					<children>
 						<node id="InventoryList">
 							<children>
@@ -41,7 +42,7 @@
 								</node>
 							</children>
 						</node>
-						<node id="Bounds"><children><node id="Bound"><attribute id="Height" type="float" value="0.17138" /><attribute id="Max" type="fvec3" value="0.440325 0.17138 0.10906" /><attribute id="Min" type="fvec3" value="-0.440521 0 -0.115748" /><attribute id="Radius" type="float" value="0.220212" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="0" /></node><node id="Bound"><attribute id="Height" type="float" value="0.17138" /><attribute id="Max" type="fvec3" value="0.440325 0.17138 0.10906" /><attribute id="Min" type="fvec3" value="-0.440521 0 -0.115748" /><attribute id="Radius" type="float" value="0.440423" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="1" /></node><node id="Bound"><attribute id="Height" type="float" value="0.17138" /><attribute id="Max" type="fvec3" value="0.440325 0.17138 0.10906" /><attribute id="Min" type="fvec3" value="-0.440521 0 -0.115748" /><attribute id="Radius" type="float" value="0.440423" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="2" /></node></children></node>
+						<node id="Bounds"><children><node id="Bound"><attribute id="Height" type="float" value="0.239075" /><attribute id="Max" type="fvec3" value="0.614253 0.239075 0.152139" /><attribute id="Min" type="fvec3" value="-0.614527 0 -0.161468" /><attribute id="Radius" type="float" value="0.307195" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="0" /></node><node id="Bound"><attribute id="Height" type="float" value="0.239075" /><attribute id="Max" type="fvec3" value="0.614253 0.239075 0.152139" /><attribute id="Min" type="fvec3" value="-0.614527 0 -0.161468" /><attribute id="Radius" type="float" value="0.61439" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="1" /></node><node id="Bound"><attribute id="Height" type="float" value="0.239075" /><attribute id="Max" type="fvec3" value="0.614253 0.239075 0.152139" /><attribute id="Min" type="fvec3" value="-0.614527 0 -0.161468" /><attribute id="Radius" type="float" value="0.61439" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="2" /></node></children></node>
 						<node id="StatusList">
 							<children>
 								<node id="Status">

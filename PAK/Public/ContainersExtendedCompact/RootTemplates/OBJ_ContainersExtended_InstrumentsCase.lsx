@@ -21,6 +21,7 @@
 					<attribute id="Icon" type="FixedString" value="Item_CE_InstrumentsCase" />
 					<attribute id="VisualTemplate" type="FixedString" value="33926556-c944-50f2-9eaa-c8f61d8e1b25" />
 					<attribute id="PhysicsTemplate" type="FixedString" value="3826e585-1f19-5f3a-ac66-1d27c490bc1a" />
+					<attribute id="ExamineRotation" type="fvec3" value="0 47 0" />
 					<children>
 						<node id="InventoryList">
 							<children>
