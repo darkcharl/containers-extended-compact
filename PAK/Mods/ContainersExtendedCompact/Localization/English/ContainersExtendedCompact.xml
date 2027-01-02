@@ -5,11 +5,11 @@
 	<content contentuid="553fcb98-ba21-4411-9de7-b70bf5b09de7" version="1">Stores select adventuring tools.</content>
 
 	<content contentuid="a74dfc09-de3d-4511-bd04-b0215f3a2b16" version="1">Archery Weapons Chest</content>
-	<content contentuid="f46d978d-566d-49e4-a56b-7bcd17d01cb5" version="1">Rich carvings decorate the experior of this beech wood chest, built to accommodate archery armaments. Enhanced with a bit of magic, it weights less and is significantly more spacious than expected.</content>
+	<content contentuid="f46d978d-566d-49e4-a56b-7bcd17d01cb5" version="1">This long beech wood chest with rope handles and a bed of green wool is built to accommodate archery armaments. Enhanced with a bit of magic, it weighs less and is significantly more spacious than expected.</content>
 	<content contentuid="f3c9b867-1d26-4f4d-b764-ea047afebfee" version="1">Stores your archery weapons.</content>
 
 	<content contentuid="1b6de193-d786-478b-8197-2901ae7eb956" version="1">Armor Chest</content>
-	<content contentuid="cb80460a-7586-42c9-87f7-3eaf8b1410ef" version="1">A reinforced walnut wood chest built to accommodate various size armors. Humming with magic, its interior appears unrealisticly spacious.</content>
+	<content contentuid="cb80460a-7586-42c9-87f7-3eaf8b1410ef" version="1">An iron-bound walnut wood trunk with a quilted blue lining, built to accommodate various size armors. Humming with magic, its interior appears unrealistically spacious.</content>
     <content contentuid="c9dc909e-cc92-455b-98a7-2b3061a53a4d" version="1">Stores your armor.</content>
 
 	<content contentuid="1cc3bf80-f153-4dfc-9340-e198ef7cc3dc" version="1">Bag of Holding</content>
@@ -69,7 +69,7 @@
 	<content contentuid="32c9bc74-a404-4a9b-b189-37f0af612a6a" version="1">Stores wearable jewelry.</content>
 	
 	<content contentuid="55e58efc-72a5-4319-a165-56118de380f8" version="1">Melee Weapons Chest</content>
-	<content contentuid="5b2a3ee7-10bc-47d1-af5c-ec583232d691" version="1">This chest's fire-hardened wood and thick iron reinforcements offer exceptional protection for your melee armaments. Enchanted to protect its contents from rusting and expand storage space significantly.</content>
+	<content contentuid="5b2a3ee7-10bc-47d1-af5c-ec583232d691" version="1">This chest's fire-hardened wood and brass fittings offer exceptional protection for your melee armaments. Enchanted to protect its contents from rusting and expand storage space significantly.</content>
 	<content contentuid="5aaa41d8-0631-428e-bb95-ccf4d6135cd4" version="1">Stores your melee weapons.</content>
 
 	<content contentuid="c5703fa8-930d-4174-a344-bcef1ac38c60" version="1">Potion Case</content>
@@ -84,16 +84,16 @@
 	<content contentuid="182dfdf3-c467-490c-8cea-d3bd8dae7c37" version="1">This sturdy container allows dozens of scrolls to be placed in it, safe from exposure to fire, rain, or lighting; common hazards faced by any adventuring wizard.</content>
 	<content contentuid="98a600ed-86ca-421a-beb1-e1c36713cc6f" version="1">Stores magic scrolls.</content>
    
-    <content contentuid="a469abb5-2e3f-47b5-94f7-28518f66b666" version="1">Shields Chest</content>
-	<content contentuid="5810fb8b-2f71-499b-9016-aa5c7679ada4" version="1">A large chest made of oak that has multiple horizontal compartments, padded to store shields. Magic on the chest expand storage space and keep its items free of rust or other harm.</content>
+    <content contentuid="a469abb5-2e3f-47b5-94f7-28518f66b666" version="1">Shield Case</content>
+	<content contentuid="5810fb8b-2f71-499b-9016-aa5c7679ada4" version="1">A round case made of dark studded leather, padded to store shields. The magic on it expands storage space and keeps its items free of rust or other harm.</content>
 	<content contentuid="4cb5f2f8-d8b9-41c3-96d2-8643ea15fb1d" version="1">Stores shields.</content>
 
 	<content contentuid="7712a567-2887-4d56-a752-4e7595b78485" version="1">Stuffed Teddy</content>
 	<content contentuid="ec93792c-769f-41c0-bf22-c81e8ec72068" version="1">A cushioned teddy bear with seemingly endless stuffing, wearable with hands that fold around your body. Huggable!</content>
 	<content contentuid="7690a3ca-588b-44fa-974a-ab10e257c49c" version="1">Stores toys.</content>
 
-	<content contentuid="e602827c-9e4f-4398-ac84-af23f944d88b" version="1">Thrown Weapons Chest</content>
-	<content contentuid="c69ef987-29d0-418e-b785-557656f84d67" version="1">A seemingly bottomless chest, constructed from large planks of acacia. Careful hands have created long compartments ideal for the storage of various thrown weapons, such as spears and javelins.</content>
+	<content contentuid="e602827c-9e4f-4398-ac84-af23f944d88b" version="1">Thrown Weapons Roll</content>
+	<content contentuid="c69ef987-29d0-418e-b785-557656f84d67" version="1">A seemingly bottomless roll of sturdy leather. Careful hands have sewn in bands ideal for the storage of various thrown weapons, such as spears and javelins.</content>
 	<content contentuid="161e6c89-37ba-4787-800e-1fcf425f9f76" version="1">Stores your thrown weapons.</content>
 
 	<content contentuid="76c5404d-cc8a-4c59-a780-2d61509d2bfe" version="1">Wardrobe</content>

@@ -18,7 +18,9 @@
 					<attribute id="Description" type="TranslatedString" handle="c69ef987-29d0-418e-b785-557656f84d67" version="1" />
 					<attribute id="TechnicalDescription" type="TranslatedString" handle="161e6c89-37ba-4787-800e-1fcf425f9f76" version="1" />
 					<attribute id="Stats" type="FixedString" value="OBJ_ContainersExtended_ThrownWeaponsChest" />
-					<attribute id="Icon" type="FixedString" value="Item_WPN_HUM_Javelin_A_0" />
+					<attribute id="Icon" type="FixedString" value="Item_CE_ThrownWeaponsChest" />
+					<attribute id="VisualTemplate" type="FixedString" value="e6e17340-8158-5d88-be01-1dd715579691" />
+					<attribute id="PhysicsTemplate" type="FixedString" value="fce12de3-7b3f-5ce0-a5bd-cfc6d97fa0b3" />
 					<children>
 						<node id="InventoryList">
 							<children>
@@ -39,6 +41,7 @@
 								</node>
 							</children>
 						</node>
+						<node id="Bounds"><children><node id="Bound"><attribute id="Height" type="float" value="0.142878" /><attribute id="Max" type="fvec3" value="0.3569 0.142878 0.0743971" /><attribute id="Min" type="fvec3" value="-0.4171 0 -0.0707259" /><attribute id="Radius" type="float" value="0.1935" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="0" /></node><node id="Bound"><attribute id="Height" type="float" value="0.142878" /><attribute id="Max" type="fvec3" value="0.3569 0.142878 0.0743971" /><attribute id="Min" type="fvec3" value="-0.4171 0 -0.0707259" /><attribute id="Radius" type="float" value="0.387" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="1" /></node><node id="Bound"><attribute id="Height" type="float" value="0.142878" /><attribute id="Max" type="fvec3" value="0.3569 0.142878 0.0743971" /><attribute id="Min" type="fvec3" value="-0.4171 0 -0.0707259" /><attribute id="Radius" type="float" value="0.387" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="2" /></node></children></node>
 						<node id="StatusList">
 							<children>
 								<node id="Status">

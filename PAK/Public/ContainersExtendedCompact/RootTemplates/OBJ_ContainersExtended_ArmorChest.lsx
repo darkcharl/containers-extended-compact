@@ -17,7 +17,9 @@
 					<attribute id="Description" type="TranslatedString" handle="cb80460a-7586-42c9-87f7-3eaf8b1410ef" version="1" />
 					<attribute id="TechnicalDescription" type="TranslatedString" handle="c9dc909e-cc92-455b-98a7-2b3061a53a4d" version="1" />
 					<attribute id="Stats" type="FixedString" value="OBJ_ContainersExtended_ArmorChest" />
-					<attribute id="Icon" type="FixedString" value="Item_ARM_Breastplate" />
+					<attribute id="Icon" type="FixedString" value="Item_CE_ArmorChest" />
+					<attribute id="VisualTemplate" type="FixedString" value="e7300ebd-d10d-5164-b49e-5c18ac1ebd9d" />
+					<attribute id="PhysicsTemplate" type="FixedString" value="7be70c34-e909-51f5-a91b-c2559559d939" />
 					<children>
 						<node id="InventoryList">
 							<children>
@@ -38,6 +40,7 @@
 								</node>
 							</children>
 						</node>
+						<node id="Bounds"><children><node id="Bound"><attribute id="Height" type="float" value="0.406794" /><attribute id="Max" type="fvec3" value="0.34785 0.406794 0.218627" /><attribute id="Min" type="fvec3" value="-0.34785 0 -0.226156" /><attribute id="Radius" type="float" value="0.173925" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="0" /></node><node id="Bound"><attribute id="Height" type="float" value="0.406794" /><attribute id="Max" type="fvec3" value="0.34785 0.406794 0.218627" /><attribute id="Min" type="fvec3" value="-0.34785 0 -0.226156" /><attribute id="Radius" type="float" value="0.34785" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="1" /></node><node id="Bound"><attribute id="Height" type="float" value="0.406794" /><attribute id="Max" type="fvec3" value="0.34785 0.406794 0.218627" /><attribute id="Min" type="fvec3" value="-0.34785 0 -0.226156" /><attribute id="Radius" type="float" value="0.34785" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="2" /></node></children></node>
 						<node id="StatusList">
 							<children>
 								<node id="Status">
