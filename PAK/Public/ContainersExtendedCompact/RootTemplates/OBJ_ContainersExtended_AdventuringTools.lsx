@@ -17,8 +17,11 @@
 					<attribute id="DisplayName" type="TranslatedString" handle="c5f0e48f-68b7-40f1-b06b-63e1de37b32d" version="1" />
 					<attribute id="Description" type="TranslatedString" handle="50dcfac0-2c6b-4583-9bb5-b4b126ec475c" version="1" />
 					<attribute id="TechnicalDescription" type="TranslatedString" handle="553fcb98-ba21-4411-9de7-b70bf5b09de7" version="1" />
-					<attribute id="Icon" type="FixedString" value="Item_CONT_GEN_Burlap_Sack_E" />
+					<attribute id="Icon" type="FixedString" value="Item_CE_AdventuringTools" />
+					<attribute id="VisualTemplate" type="FixedString" value="52ca1c1a-f25f-53f4-9435-9d31872b5004" />
+					<attribute id="PhysicsTemplate" type="FixedString" value="b3d94d7e-0be5-5ae8-8252-ddd3d632e16e" />
 					<children>
+						<node id="Bounds"><children><node id="Bound"><attribute id="Height" type="float" value="0.141648" /><attribute id="Max" type="fvec3" value="0.300328 0.141648 0.0540913" /><attribute id="Min" type="fvec3" value="-0.193888 0 -0.0717975" /><attribute id="Radius" type="float" value="0.123554" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="0" /></node><node id="Bound"><attribute id="Height" type="float" value="0.141648" /><attribute id="Max" type="fvec3" value="0.300328 0.141648 0.0540913" /><attribute id="Min" type="fvec3" value="-0.193888 0 -0.0717975" /><attribute id="Radius" type="float" value="0.247108" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="1" /></node><node id="Bound"><attribute id="Height" type="float" value="0.141648" /><attribute id="Max" type="fvec3" value="0.300328 0.141648 0.0540913" /><attribute id="Min" type="fvec3" value="-0.193888 0 -0.0717975" /><attribute id="Radius" type="float" value="0.247108" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="2" /></node></children></node>
 						<node id="StatusList">
 							<children>
 								<node id="Status">

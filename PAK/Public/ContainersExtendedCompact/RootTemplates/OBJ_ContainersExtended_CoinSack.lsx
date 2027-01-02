@@ -16,8 +16,11 @@
 					<attribute id="DisplayName" type="TranslatedString" handle="f8bf3695-a188-4b44-ae2d-1072980e5fde" version="1" />
 					<attribute id="Description" type="TranslatedString" handle="9d5bfc6e-1ac6-47eb-8f19-0245cd1407f0" version="1" />
 					<attribute id="TechnicalDescription" type="TranslatedString" handle="4d665dd2-04a5-407a-abf1-5915daf5d044" version="1" />
-					<attribute id="Icon" type="FixedString" value="Item_CONT_GEN_Pouch_Leather_A" />
+					<attribute id="Icon" type="FixedString" value="Item_CE_CoinSack" />
+					<attribute id="VisualTemplate" type="FixedString" value="cfe44106-9346-5134-a7b4-650b115862a0" />
+					<attribute id="PhysicsTemplate" type="FixedString" value="0be56851-bf74-5b9f-ac27-fb242a5b16d2" />
 					<children>
+						<node id="Bounds"><children><node id="Bound"><attribute id="Height" type="float" value="0.252496" /><attribute id="Max" type="fvec3" value="0.187517 0.252496 0.105936" /><attribute id="Min" type="fvec3" value="-0.15086 0 -0.121726" /><attribute id="Radius" type="float" value="0.0845942" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="0" /></node><node id="Bound"><attribute id="Height" type="float" value="0.252496" /><attribute id="Max" type="fvec3" value="0.187517 0.252496 0.105936" /><attribute id="Min" type="fvec3" value="-0.15086 0 -0.121726" /><attribute id="Radius" type="float" value="0.169188" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="1" /></node><node id="Bound"><attribute id="Height" type="float" value="0.252496" /><attribute id="Max" type="fvec3" value="0.187517 0.252496 0.105936" /><attribute id="Min" type="fvec3" value="-0.15086 0 -0.121726" /><attribute id="Radius" type="float" value="0.169188" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="2" /></node></children></node>
 						<node id="StatusList">
 							<children>
 								<node id="Status">

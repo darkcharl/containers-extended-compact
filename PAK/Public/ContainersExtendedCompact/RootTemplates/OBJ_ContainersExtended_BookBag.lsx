@@ -16,8 +16,12 @@
 					<attribute id="DisplayName" type="TranslatedString" handle="e4948cf4-5360-46b7-8cf4-1ae8362dd596" version="1" />
 					<attribute id="Description" type="TranslatedString" handle="e3cc3864-3b6c-41d7-9be5-3feb145ed7b0" version="1" />
 					<attribute id="TechnicalDescription" type="TranslatedString" handle="b4401175-9b76-4347-806b-0f5828aac514" version="1" />
-					<attribute id="Icon" type="FixedString" value="Item_BOOK_GEN_Books_Row_Multiple_D" />
+					<attribute id="Icon" type="FixedString" value="Item_CE_BookBag" />
+					<attribute id="VisualTemplate" type="FixedString" value="b2431b5b-7911-514b-a770-b7c4e84d11b1" />
+					<attribute id="Scale" type="float" value="1" />
+					<attribute id="PhysicsTemplate" type="FixedString" value="a522611c-cb5d-5347-97f3-a151b570994a" />
 					<children>
+						<node id="Bounds"><children><node id="Bound"><attribute id="Height" type="float" value="0.33543" /><attribute id="Max" type="fvec3" value="0.156467 0.33543 0.116872" /><attribute id="Min" type="fvec3" value="-0.157114 0 -0.0936667" /><attribute id="Radius" type="float" value="0.0783952" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="0" /></node><node id="Bound"><attribute id="Height" type="float" value="0.33543" /><attribute id="Max" type="fvec3" value="0.156467 0.33543 0.116872" /><attribute id="Min" type="fvec3" value="-0.157114 0 -0.0936667" /><attribute id="Radius" type="float" value="0.15679" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="1" /></node><node id="Bound"><attribute id="Height" type="float" value="0.33543" /><attribute id="Max" type="fvec3" value="0.156467 0.33543 0.116872" /><attribute id="Min" type="fvec3" value="-0.157114 0 -0.0936667" /><attribute id="Radius" type="float" value="0.15679" /><attribute id="Shape" type="uint8" value="1" /><attribute id="Type" type="uint8" value="2" /></node></children></node>
 						<node id="StatusList">
 							<children>
 								<node id="Status">
